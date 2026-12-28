@@ -1,0 +1,973 @@
+/* ==========================================================================
+   SARVAMRUTA AYURVEDA — Luxury Botanical Ayurvedic Theme
+   Palette: Forest Green (#223821 / #2D4A2B), Warm Cream (#F5EFE2),
+            Antique Gold (#946734 / #B88648 / #DFC99B), Umber (#453518)
+   ========================================================================== */
+
+:root {
+  --forest-deep: #223821;
+  --forest-mid: #2D4A2B;
+  --gold-primary: #946734;
+  --gold-bright: #B88648;
+  --gold-pale: #DFC99B;
+  --umber: #453518;
+  --cream-bg: #F5EFE2;
+  --cream-soft: #FAF7F0;
+  --parchment: #EDE4D0;
+  --text-main: #282B22;
+  --text-olive: #585B4F;
+  --wa-green: #1FAF54;
+  --wa-dark: #168A41;
+  --border-gold: rgba(148, 103, 52, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background-color: var(--cream-bg);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Typography & Color Utilities */
+.font-cinzel { font-family: "Cinzel", Georgia, serif; }
+.text-gold { color: var(--gold-primary) !important; }
+.text-gold-pale { color: var(--gold-pale) !important; }
+.text-umber { color: var(--umber) !important; }
+.text-cream { color: var(--cream-bg) !important; }
+.text-cream-muted { color: rgba(245, 239, 226, 0.86) !important; }
+.text-muted-olive { color: var(--text-olive); }
+.bg-cream-soft { background-color: var(--cream-soft); }
+.bg-parchment { background-color: var(--parchment); }
+.bg-forest { background: linear-gradient(145deg, var(--forest-deep), var(--forest-mid)); }
+.border-top-gold { border-top: 1px solid var(--border-gold); }
+.border-gold { border: 1.5px solid var(--gold-primary); }
+.border-gold-subtle { border-color: rgba(223, 201, 155, 0.22) !important; }
+.letter-spacing-2 { letter-spacing: 0.16em; }
+.max-w-680 { max-width: 680px; }
+
+.section-pad {
+  padding: 3.1rem 0;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 0.35rem;
+}
+
+.section-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  color: var(--forest-deep);
+  line-height: 1.18;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 10px 26px rgba(34, 56, 33, 0.08);
+}
+
+/* Buttons */
+.btn-whatsapp {
+  background: linear-gradient(135deg, var(--wa-green), var(--wa-dark));
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(31, 175, 84, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-whatsapp:hover,
+.btn-whatsapp:focus {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(31, 175, 84, 0.38);
+}
+
+.btn-outline-gold {
+  border: 1.5px solid var(--gold-primary);
+  color: var(--umber);
+  background: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-gold:hover,
+.btn-outline-gold:focus,
+.btn-outline-gold:focus-visible {
+  background: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: #fff;
+}
+
+.btn-outline-light-gold {
+  border: 1.5px solid var(--gold-pale);
+  color: var(--gold-pale);
+  background: rgba(34, 56, 33, 0.35);
+  backdrop-filter: blur(6px);
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-light-gold:hover,
+.btn-outline-light-gold:focus {
+  background: var(--gold-pale);
+  color: var(--forest-deep);
+}
+
+/* 1. Sticky Navbar & Logo Lockup */
+.site-header {
+  background: rgba(245, 239, 226, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-gold);
+  z-index: 1030;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 54px;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.12rem;
+  letter-spacing: 0.14em;
+  color: #1F1B14;
+}
+
+.brand-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--gold-primary);
+  margin-top: 3px;
+}
+
+.ayurveda-ornament {
+  display: block;
+  flex-shrink: 0;
+  color: var(--umber);
+}
+
+.site-footer .ayurveda-ornament {
+  color: var(--gold-pale);
+}
+
+.navbar .nav-link {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--forest-deep);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--gold-primary);
+}
+
+/* 2. Background Picture Hero (tight top, marquee visible on laptop) */
+.hero-bg-section {
+  min-height: auto;
+  padding: 0.75rem 0 1.25rem;
+  background-image: url("assets/hero-bottles.jpg");
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(22, 36, 21, 0.92) 0%,
+    rgba(26, 44, 25, 0.78) 46%,
+    rgba(22, 36, 21, 0.12) 100%
+  );
+  z-index: 0;
+}
+
+.hero-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(223, 201, 155, 0.45);
+  color: var(--gold-pale);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.hero-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  line-height: 1.06;
+}
+
+.hero-subtitle {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+}
+
+.hero-lead {
+  font-size: 1rem;
+  max-width: 540px;
+}
+
+.hero-glass-spec {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(223, 201, 155, 0.35);
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+  color: #fff;
+}
+
+.spec-kicker-light {
+  display: block;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold-pale);
+  font-weight: 700;
+}
+
+.hero-glass-spec strong {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+/* Floating Botanical Leaf */
+.botanical-leaf {
+  position: absolute;
+  color: var(--gold-pale);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.leaf-1 {
+  width: 120px;
+  top: 6%;
+  right: 4%;
+  animation: leafDrift 8s ease-in-out infinite;
+}
+
+@keyframes leafDrift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+
+/* Brand Name Marquee Below Hero */
+.brand-marquee-bar {
+  background: var(--forest-deep);
+  color: var(--gold-pale);
+  border-top: 1.5px solid var(--gold-primary);
+  border-bottom: 1.5px solid var(--gold-primary);
+  padding: 0.75rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.brand-marquee-bar:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.marquee-group i {
+  font-size: 0.5rem;
+  color: var(--gold-bright);
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 3. About Section */
+.about-logo-card {
+  max-width: 265px;
+  border-radius: 18px;
+}
+
+.about-pillar-line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--border-gold);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--forest-deep);
+}
+
+/* 4. Photo-Backed Pain Relief Cards (Centered Circular Photos) */
+.pain-photo-card {
+  background: var(--cream-soft);
+  border: 1px solid var(--border-gold);
+  border-radius: 18px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 22px rgba(34, 56, 33, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.pain-photo-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-primary);
+  box-shadow: 0 16px 32px rgba(34, 56, 33, 0.12);
+}
+
+.pain-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  margin-bottom: 0.85rem;
+}
+
+.pain-photo-ring {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  padding: 3px;
+  border: 2px solid var(--gold-primary);
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pain-photo-ring img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.pain-photo-card:hover .pain-photo-ring img {
+  transform: scale(1.08);
+}
+
+.pain-code {
+  display: block;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  letter-spacing: 0.12em;
+}
+
+.pain-photo-card h3 {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.08rem;
+  color: var(--forest-deep);
+  margin: 0;
+}
+
+.pain-photo-card p {
+  font-size: 0.9rem;
+  color: var(--text-olive);
+  margin-bottom: 0.85rem;
+  flex-grow: 1;
+}
+
+.btn-link-gold {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  cursor: pointer;
+}
+
+.btn-link-gold:hover {
+  color: var(--forest-deep);
+  text-decoration: underline;
+}
+
+/* Round Symptom Medallion Cards */
+.symptoms-banner {
+  background: linear-gradient(135deg, var(--forest-deep), var(--forest-mid));
+  border: 1.5px solid var(--gold-primary);
+  color: var(--cream-bg);
+}
+
+.round-symptoms-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.1rem;
+}
+
+.round-symptom-card {
+  width: 142px;
+  height: 142px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid var(--gold-bright);
+  outline: 3px solid rgba(223, 201, 155, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.85rem;
+  gap: 0.45rem;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.round-symptom-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.round-symptom-card i {
+  font-size: 1.4rem;
+  color: var(--gold-pale);
+}
+
+.round-symptom-card span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--cream-bg);
+}
+
+/* 5. Botanical Purity & Standards (Editorial Ruled Ledger) */
+.purity-editorial-panel {
+  padding-right: 1rem;
+}
+
+.purity-seal-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: var(--parchment);
+  border: 1px solid var(--border-gold);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--umber);
+}
+
+.purity-ledger {
+  border-top: 1.5px solid var(--gold-primary);
+}
+
+.purity-ledger-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem 0.5rem;
+  border-bottom: 1px solid var(--border-gold);
+  transition: background-color 0.2s ease;
+}
+
+.purity-ledger-row:hover {
+  background-color: rgba(237, 228, 208, 0.45);
+}
+
+.ledger-idx {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  padding-top: 0.2rem;
+}
+
+.ledger-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--forest-deep);
+  color: var(--gold-pale);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+}
+
+.ledger-copy h4 {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.04rem;
+  color: var(--forest-deep);
+  margin-bottom: 0.2rem;
+}
+
+.ledger-copy p {
+  font-size: 0.9rem;
+  color: var(--text-olive);
+  margin-bottom: 0;
+}
+
+/* 6. Dossier Cards */
+.dossier-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(223, 201, 155, 0.35);
+  border-radius: 16px;
+  padding: 1.65rem;
+  backdrop-filter: blur(8px);
+}
+
+.dossier-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--gold-primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  margin-bottom: 0.9rem;
+}
+
+.dossier-card h3 {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-pale);
+  margin-bottom: 0.4rem;
+}
+
+.dossier-card p {
+  margin-bottom: 0;
+  font-size: 0.93rem;
+  color: rgba(245, 239, 226, 0.92);
+}
+
+/* 7. The Sarvamruta Promise */
+.promise-shell {
+  background: linear-gradient(145deg, var(--forest-deep), #192A18);
+  border: 1.5px solid var(--gold-primary);
+  box-shadow: 0 20px 44px rgba(34, 56, 33, 0.18);
+}
+
+.promise-emblem {
+  width: 56px;
+  height: 66px;
+  object-fit: contain;
+}
+
+.promise-item-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(223, 201, 155, 0.28);
+  height: 100%;
+}
+
+.promise-num {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold-pale);
+  line-height: 1.2;
+}
+
+.promise-item-card h4 {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.96rem;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+
+.promise-item-card p {
+  font-size: 0.84rem;
+  color: rgba(245, 239, 226, 0.8);
+  margin-bottom: 0;
+}
+
+/* Customer Reviews Marquee */
+.reviews-marquee-wrap {
+  overflow: hidden;
+  padding: 0.5rem 0;
+}
+
+.reviews-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  animation: reviewsScroll 36s linear infinite;
+}
+
+.reviews-marquee-wrap:hover .reviews-track {
+  animation-play-state: paused;
+}
+
+.review-card {
+  width: 320px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid var(--border-gold);
+  border-radius: 16px;
+  padding: 1.35rem;
+  box-shadow: 0 8px 20px rgba(34, 56, 33, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.review-stars {
+  color: var(--gold-bright);
+  font-size: 0.82rem;
+  margin-bottom: 0.65rem;
+  display: flex;
+  gap: 0.2rem;
+}
+
+.review-quote {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  margin-bottom: 0.9rem;
+  line-height: 1.5;
+}
+
+.review-author strong {
+  display: block;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.88rem;
+  color: var(--forest-deep);
+}
+
+.review-author span {
+  font-size: 0.78rem;
+  color: var(--gold-primary);
+  font-weight: 600;
+}
+
+@keyframes reviewsScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 8. FAQ Accordion */
+.custom-accordion .accordion-item {
+  border: 1px solid var(--border-gold);
+  border-radius: 14px !important;
+  overflow: hidden;
+  margin-bottom: 0.7rem;
+  background: #fff;
+}
+
+.custom-accordion .accordion-button {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--forest-deep);
+  background: #fff;
+  box-shadow: none;
+  padding: 0.95rem 1.15rem;
+}
+
+.custom-accordion .accordion-button:not(.collapsed) {
+  background: var(--cream-bg);
+  color: var(--umber);
+}
+
+/* 9. Contact & WhatsApp */
+.contact-panel {
+  background: linear-gradient(155deg, var(--forest-deep), #182817);
+  border: 1.5px solid var(--gold-primary);
+  color: var(--cream-bg);
+}
+
+.contact-emblem {
+  width: 46px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.contact-info-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.contact-info-item i {
+  color: var(--gold-pale);
+  margin-top: 4px;
+}
+
+.ci-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold-pale);
+  font-weight: 700;
+}
+
+.wa-preview-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(223, 201, 155, 0.28);
+  border-radius: 14px;
+  padding: 0.9rem;
+}
+
+.wa-preview-text {
+  font-family: inherit;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--cream-bg);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.qty-chip {
+  padding: 0.52rem 0.45rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-gold);
+  background: #fff;
+  color: var(--umber);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qty-chip.is-selected {
+  background: var(--forest-deep);
+  color: var(--gold-pale);
+  border-color: var(--forest-deep);
+}
+
+.enquiry-form .form-control {
+  border: 1.5px solid var(--border-gold);
+  border-radius: 10px;
+  padding: 0.65rem 0.88rem;
+}
+
+.enquiry-form .form-select {
+  border: 1.5px solid var(--border-gold);
+  border-radius: 10px;
+  padding: 0.65rem 2.25rem 0.65rem 0.88rem;
+  height: 46.78px;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.enquiry-form .form-select::picker-icon {
+  display: none;
+}
+
+.enquiry-form .form-control:focus,
+.enquiry-form .form-select:focus {
+  border-color: var(--forest-mid);
+  box-shadow: 0 0 0 0.2rem rgba(45, 74, 43, 0.15);
+}
+
+/* 10. Footer */
+.site-footer {
+  background: var(--forest-deep);
+}
+
+.footer-heading {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.98rem;
+  color: var(--gold-pale);
+  margin-bottom: 0.7rem;
+}
+
+.footer-links li {
+  margin-bottom: 0.4rem;
+}
+
+.footer-links a {
+  color: rgba(245, 239, 226, 0.82);
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+
+.footer-links a:hover {
+  color: var(--gold-pale);
+}
+
+/* Sticky Bottom WhatsApp Icon */
+.sticky-wa-btn {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 1040;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--wa-green), var(--wa-dark));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.75rem;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(22, 138, 65, 0.42);
+  transition: transform 0.25s ease;
+}
+
+.sticky-wa-btn:hover {
+  color: #fff;
+  transform: scale(1.07);
+}
+
+.sticky-wa-tooltip {
+  position: absolute;
+  right: 66px;
+  background: var(--forest-deep);
+  color: var(--gold-pale);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid var(--gold-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.sticky-wa-btn:hover .sticky-wa-tooltip {
+  opacity: 1;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track,
+  .reviews-track,
+  .botanical-leaf {
+    animation: none;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+  .hero-bg-section {
+    min-height: auto;
+    padding: 0.65rem 0 1rem;
+    background-position: center center;
+  }
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(22, 36, 21, 0.88) 0%,
+      rgba(22, 36, 21, 0.82) 100%
+    );
+  }
+  .section-pad {
+    padding: 2.35rem 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .section-pad {
+    padding: 1.85rem 0;
+  }
+  .botanical-leaf {
+    display: none;
+  }
+  .round-symptom-card {
+    width: 122px;
+    height: 122px;
+    padding: 0.65rem;
+  }
+  .round-symptom-card i {
+    font-size: 1.15rem;
+  }
+  .round-symptom-card span {
+    font-size: 0.72rem;
+  }
+  .review-card {
+    width: 275px;
+    padding: 1.1rem;
+  }
+  .brand-name {
+    font-size: 1rem;
+    letter-spacing: 0.11em;
+  }
+  .ayurveda-ornament {
+    width: 26px;
+    height: 6px;
+  }
+}
