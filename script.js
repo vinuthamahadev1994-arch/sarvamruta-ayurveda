@@ -95,21 +95,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // Pain card -> pre-select concern & scroll to Contact/WhatsApp section
-  document.querySelectorAll(".pain-photo-card").forEach((card) => {
-    const btn = card.querySelector(".pain-select-btn");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      const concern = card.getAttribute("data-concern");
-      if (concernSelect && concern) {
-        concernSelect.value = concern;
-        refreshPreview();
-      }
-      contactSection?.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => customerNameInput?.focus(), 450);
-    });
-  });
-
   // Quantity Chips
   const qtyChips = document.querySelectorAll(".qty-chip");
   qtyChips.forEach((chip) => {

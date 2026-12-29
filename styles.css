@@ -50,8 +50,14 @@ body {
 .letter-spacing-2 { letter-spacing: 0.16em; }
 .max-w-680 { max-width: 680px; }
 
+.container {
+  max-width: 1380px;
+  width: 100%;
+  padding-inline: clamp(1rem, 2.2vw, 2rem);
+}
+
 .section-pad {
-  padding: 3.1rem 0;
+  padding: 3rem 0;
 }
 
 .section-eyebrow {
@@ -192,54 +198,120 @@ body {
   color: var(--gold-primary);
 }
 
-/* 2. Background Picture Hero (tight top, marquee visible on laptop) */
+/* 2. Hero Section (Warm Cream Editorial + Sculpted Leaf-Arch Bottle Frame) */
 .hero-bg-section {
   min-height: auto;
-  padding: 0.75rem 0 1.25rem;
-  background-image: url("assets/hero-bottles.jpg");
-  background-size: cover;
-  background-position: right center;
-  background-repeat: no-repeat;
+  padding: 1.5rem 0 2rem;
+  background:
+    radial-gradient(circle at 80% 35%, rgba(148, 103, 52, 0.16), transparent 52%),
+    linear-gradient(165deg, #FAF7F0 0%, #F5EFE2 62%, #EDE4D0 100%);
 }
 
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    95deg,
-    rgba(22, 36, 21, 0.92) 0%,
-    rgba(26, 44, 25, 0.78) 46%,
-    rgba(22, 36, 21, 0.12) 100%
-  );
-  z-index: 0;
-}
-
-.hero-eyebrow-pill {
+.eyebrow-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.4rem 1rem;
+  padding: 0.38rem 0.95rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(223, 201, 155, 0.45);
-  color: var(--gold-pale);
-  font-size: 0.76rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-primary);
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.glass-spec-box {
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(8px);
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.spec-kicker {
+  display: block;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold-primary);
+  font-weight: 700;
+}
+
+.glass-spec-box strong {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.86rem;
+  color: var(--forest-deep);
+}
+
+/* Sculpted Organic Leaf-Arch Bottle Frame */
+.hero-bottle-frame {
+  position: relative;
+  max-width: 325px;
+  padding: 0.6rem;
+  border-radius: 165px 34px 165px 34px;
+  background: #fff;
+  border: 2px solid var(--gold-primary);
+  outline: 1.5px solid rgba(148, 103, 52, 0.28);
+  outline-offset: 6px;
+  box-shadow: 0 22px 46px rgba(34, 56, 33, 0.14);
+}
+
+.hero-bottle-img {
+  width: 100%;
+  border-radius: 155px 28px 155px 28px;
+  display: block;
+  object-fit: cover;
+}
+
+.hero-bottle-badge {
+  position: absolute;
+  top: 1.25rem;
+  left: -0.65rem;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--forest-deep);
+  color: var(--gold-pale);
+  border: 2px solid var(--gold-bright);
+  outline: 3px solid var(--cream-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 22px rgba(34, 56, 33, 0.26);
+  transform: rotate(-8deg);
+}
+
+.badge-num {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.badge-txt {
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
 }
 
 .hero-title {
   font-family: "Cinzel", Georgia, serif;
-  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-size: clamp(2.15rem, 4.3vw, 3.45rem);
   line-height: 1.06;
+  color: var(--forest-deep);
 }
 
 .hero-subtitle {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-style: italic;
-  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
   font-weight: 600;
+  color: var(--umber);
 }
 
 .hero-lead {
@@ -247,37 +319,12 @@ body {
   max-width: 540px;
 }
 
-.hero-glass-spec {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(223, 201, 155, 0.35);
-  border-radius: 12px;
-  padding: 0.65rem 0.75rem;
-  color: #fff;
-}
-
-.spec-kicker-light {
-  display: block;
-  font-size: 0.66rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--gold-pale);
-  font-weight: 700;
-}
-
-.hero-glass-spec strong {
-  font-family: "Cinzel", Georgia, serif;
-  font-size: 0.85rem;
-  color: #fff;
-}
-
 /* Floating Botanical Leaf */
 .botanical-leaf {
   position: absolute;
-  color: var(--gold-pale);
+  color: var(--forest-mid);
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
 }
 
 .leaf-1 {
@@ -351,6 +398,37 @@ body {
   font-weight: 600;
   font-size: 0.9rem;
   color: var(--forest-deep);
+}
+
+/* Product Brochure Section */
+.brochure-details-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.brochure-details-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+  color: var(--text-main);
+}
+
+.brochure-details-list i {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.brochure-frame {
+  max-width: 390px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.brochure-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(34, 56, 33, 0.14);
 }
 
 /* 4. Photo-Backed Pain Relief Cards (Centered Circular Photos) */
@@ -925,18 +1003,13 @@ body {
 @media (max-width: 991.98px) {
   .hero-bg-section {
     min-height: auto;
-    padding: 0.65rem 0 1rem;
-    background-position: center center;
+    padding: 1rem 0 1.5rem;
   }
-  .hero-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(22, 36, 21, 0.88) 0%,
-      rgba(22, 36, 21, 0.82) 100%
-    );
+  .hero-bottle-frame {
+    max-width: 280px;
   }
   .section-pad {
-    padding: 2.35rem 0;
+    padding: 2.25rem 0;
   }
 }
 
